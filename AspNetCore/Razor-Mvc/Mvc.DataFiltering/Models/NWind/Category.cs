@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace EqDemo.Models
 {
-    public class Category
+    public class Category: IEntity
     {
 
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

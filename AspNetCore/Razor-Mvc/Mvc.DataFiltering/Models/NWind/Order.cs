@@ -7,7 +7,7 @@ using Korzh.EasyQuery;
 namespace EqDemo.Models
 {
     [DisplayColumn("Name")]
-    public class Order
+    public class Order : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Column("OrderID")]

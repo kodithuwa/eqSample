@@ -1,6 +1,8 @@
-using Microsoft.EntityFrameworkCore;
-
 using EqDemo;
+using EqDemo.AspNetCoreMvc.DataFiltering.Services;
+using EqDemo.Models;
+using Korzh.EasyQuery.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,14 +10,16 @@ var configuration = builder.Configuration;
 
 // Add services to the container.
 builder.Services.AddDbContext<AppDbContext>(options => {
-    options.UseSqlite(configuration.GetConnectionString("EqDemoDb"));
-    //options.UseSqlServer(configuration.GetConnectionString("EqDemoDb"));
+    //options.UseSqlite(configuration.GetConnectionString("EqDemoDb"));
+    options.UseSqlServer(configuration.GetConnectionString("EqDemoDb"));
 });
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 
-builder.Services.AddEasyQuery();
+// Register EasyQuery Services
+builder.Services.AddEasyQuery().UseLinqManager<EqManager<IEntity>>();
+builder.Services.AddTransient(typeof(EasyQueryManagerLinq<>), typeof(EqManager<>));
 
 builder.Services.AddControllersWithViews();
 

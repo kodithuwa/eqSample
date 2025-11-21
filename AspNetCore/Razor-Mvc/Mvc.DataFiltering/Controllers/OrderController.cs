@@ -1,19 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
-using System.Threading.Tasks;
-
+﻿using EqDemo.Models;
+using Korzh.EasyQuery.AspNetCore;
+using Korzh.EasyQuery.Linq;
+using Korzh.EasyQuery.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
-using Newtonsoft.Json;
-
-using Korzh.EasyQuery.Services;
-using Korzh.EasyQuery.Linq;
-using Korzh.EasyQuery.AspNetCore;
-
-using EqDemo.Models;
 
 namespace EqDemo.Controllers
 {
@@ -53,7 +43,6 @@ namespace EqDemo.Controllers
         public async Task<IActionResult> GetModelAsync(string modelId)
         {
             var model = await _eqManager.GetModelAsync(modelId);
-
             return this.EqOk(new { Model = model });
         }
 

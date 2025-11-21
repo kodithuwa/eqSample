@@ -1,0 +1,12 @@
+{
+  "name": "eqdemo-typescript",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "@types/jquery": "^3.5.33",
+    "typescript": "^5.4.0"
+  },
+  "scripts": {
+    "build": "npx tsc"
+  }
+}

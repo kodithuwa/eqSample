@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace EqDemo.Models
 {
-    public class Supplier
+    public class Supplier : IEntity
     {
 
         [Column("SupplierID")]

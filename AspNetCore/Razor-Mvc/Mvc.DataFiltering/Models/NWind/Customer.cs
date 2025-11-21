@@ -7,7 +7,7 @@ namespace EqDemo.Models
 
     [DisplayColumn("Name")]
     [EqEntity(DisplayName = "Client")]
-    public class Customer
+    public class Customer: IEntity
     {
         [Column("CustomerID")]
         public string Id { get; set; }

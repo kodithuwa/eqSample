@@ -2,7 +2,7 @@
 
 namespace EqDemo.Models {
     
-    public class OrderDetail
+    public class OrderDetail : IEntity
     {
         public int OrderID { get; set; }
         public virtual Order Order { get; set; }

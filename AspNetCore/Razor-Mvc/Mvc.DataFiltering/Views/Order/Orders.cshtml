@@ -6,7 +6,7 @@
     var appPathBase = Configuration["appPathBase"] ?? "";
 }
 
-@section Styles  {
+@section Styles {
     <link rel="stylesheet" href="https://cdn.korzh.com/eq/7.4.0/eq.core.min.css">
 
     <style>
@@ -32,7 +32,7 @@
 <div class="eqjs-process-bar" id="ProcessBar"></div>
 <div class="container">
     <h4>Orders</h4>
-    <div class="row text-search">
+    @* <div class="row text-search">
         <div class="col-md-12 krh-fts-container">
             <div class="input-group krh-fts-input">
                 <div class="input-group-prepend">
@@ -45,74 +45,72 @@
                 <button id="clearButton" class="btn btn-secondary">Clear</button>
             </div>
         </div>
-    </div>
+    </div> *@
 
     <div id="FilterBar"></div>
 
-    <div id="ResultPanel"></div>
-</div>
+@*     <div id="ResultPanel"></div>
+ *@</div>
 
 @section Scripts {
     <!-- EasyQuery script -->
-    <script src="https://cdn.korzh.com/eq/7.4.0/eq.enterprise.min.js"></script>
-
+    <script src="https://cdn.korzh.com/eq/7.4.1/debug/eq.enterprise.js"></script>
+    <script src='~/scripts/app.js'></script>
+    <script src='~/scripts/eqfilterCustom.js'></script>
     <!-- EasyQuery components initialization -->
     <script>
-
         window.addEventListener('load', function () {
-            var viewOptions = {
-                loadModelOnStart: true,
-                clearResultOnQueryChange: false,
-                widgets: {
-                    eqHtmlGrid: {
-                        useBootstrap: true
-                    }
-                },
-                handlers: {
-                    beforeFetchData: function (_, options) {
-                        options.data = options.data || {};
-
-                        //add full text search text to query
-                        var input = document.getElementById("textField");
-                        options.data.text = input.value;
-
-                        console.log(options);
-                    }
-                }
-            }
-
-            var view = new easyquery.ui.HtmlDataFilterView();
-            view.getContext()
-                .useEndpoint('/data-filtering')
-                .useEnterprise('@Korzh.EasyQuery.AspNetCore.JSLicense.Key');
-            view.init(viewOptions);
-
-            var searchButton = document.getElementById("searchButton");
-            if (searchButton) {
-                searchButton.addEventListener('click', function (ev) {
-                    view.fetchData();
-                });
-
-                var textField = document.getElementById("textField");
-                if (textField) {
-                    textField.addEventListener('keypress', function (e) {
-                        if (e.which == 13) {
-                            searchButton.click();
-                        }
-                    });
-                }
-            }
-
-            var clearButton = document.getElementById("clearButton");
-            if (clearButton) {
-                clearButton.addEventListener('click', function (ev) {
-                    const input = document.getElementById("textField");
-                    input.value = "";
-                    view.fetchData();
-                });
-            }
-
+             app.EQConfigSearch('/data-filtering', 'Order', '#lotsGrid');
         });
+
+        // window.addEventListener('load', function () {
+        //     var viewOptions = {
+        //         loadModelOnStart: true,
+        //         clearResultOnQueryChange: false,
+        //         widgets: {
+        //             eqHtmlGrid: {
+        //                 useBootstrap: true
+        //             }
+        //         },
+        //         handlers: {
+        //             beforeFetchData: function (_, options) {
+        //                 options.data = options.data || {};
+
+        //                 //add full text search text to query
+        //                 var input = document.getElementById("textField");
+        //                 //options.data.text = input.value;
+
+        //                 console.log(options);
+        //             }
+        //         }
+        //     }
+
+        //     var view = new easyquery.ui.HtmlDataFilterView();
+        //     view.getContext()
+        //         .useEndpoint('/data-filtering')
+        //         .useEnterprise('@Korzh.EasyQuery.AspNetCore.JSLicense.Key');
+        //     view.init(viewOptions);
+        //     view.fetchData();
+
+        //         var textField = document.getElementById("textField");
+        //         if (textField) {
+        //             textField.addEventListener('keypress', function (e) {
+        //                 if (e.which == 13) {
+        //                     searchButton.click();
+        //                 }
+        //             });
+        //         }
+
+        //     var clearButton = document.getElementById("clearButton");
+        //     if (clearButton) {
+        //         clearButton.addEventListener('click', function (ev) {
+        //             const input = document.getElementById("textField");
+        //             input.value = "";
+        //             view.fetchData();
+        //         });
+        //     }
+
+        // });
 
     </script>
 }

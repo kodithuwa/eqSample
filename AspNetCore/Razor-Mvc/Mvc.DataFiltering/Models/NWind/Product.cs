@@ -6,7 +6,7 @@ using Korzh.EasyQuery;
 namespace EqDemo.Models
 {
     [DisplayColumn("Name")]
-    public class Product
+    public class Product : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Column("ProductID")]

@@ -7,7 +7,7 @@ using Korzh.EasyQuery;
 namespace EqDemo.Models
 {
     [DisplayColumn("FirstName")]
-    public class Employee
+    public class Employee : IEntity
     {
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         [Column("EmployeeID")]
